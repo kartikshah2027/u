@@ -1,0 +1,12 @@
+public void StartLoading(){
+	StartCoroutine(LoadAsync());
+}
+Enumerator LoadAsync()
+{
+	AsyncOperation asyncLoad = SceneManager.LoadSceneAsync("area");
+	while (!asyncLoad.isDone)
+	{
+		Debug.Log(asyncload.progress);
+		yield return null;
+	}
+}

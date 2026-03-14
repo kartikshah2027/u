@@ -1,0 +1,46 @@
+using UnityEngine; 
+using UnityEngine.AI; 
+public class AI_chasePlayer : MonoBehaviour 
+{ 
+public Transform player;
+  public float detectionRange = 4.0f; 
+    private NavMeshAgent agent; 
+ 
+    // Start is called once before the first execution of Update after the MonoBehaviour is created 
+    void Start() 
+    { 
+        agent = GetComponent<NavMeshAgent>(); 
+         
+    } 
+ 
+    // Update is called once per frame 
+    void Update() 
+    { 
+        if(Vector3.Distance(transform.position,player.position)<detectionRange) 
+        { 
+            agent.SetDestination(player.position); 
+            Debug.Log("AI is chasing the player"); 
+ 
+            float playerDistance = Vector3.Distance(player.transform.position, 
+            agent.transform.position); 
+            Debug.Log(playerDistance); 
+            if(playerDistance< 0.5f) 
+            { 
+                Debug.Log("Enemy wins!"); 
+                StopGame(); 
+            } 
+        }
+ else 
+        { 
+            agent.ResetPath(); 
+ 
+        } 
+         
+    } 
+void StopGame() 
+{ 
+    Debug.Log("Game over! The enemy caught you."); 
+    Application.Quit(); 
+    UnityEditor.EditorApplication.isPlaying = false; 
+} 
+} 

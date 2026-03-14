@@ -1,0 +1,3 @@
+public void onslide(float value){
+	Debug.Log("slider value change" +value);
+}

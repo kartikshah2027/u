@@ -1,0 +1,35 @@
+using UnityEngine;
+public class PRAC1C : MonoBehaviour
+{
+public float jumpForce = 5f;
+public float speed = 5f;
+private Rigidbody2D rb;
+public SpriteRenderer sr;
+public Color rightColor=Color.green;
+public Color leftColor=Color.red;
+public Color middleColor=Color.grey;
+void Start()
+{
+rb = GetComponent&lt;Rigidbody2D&gt;();
+sr = GetComponent&lt;SpriteRenderer&gt;();
+}
+void Update()
+{
+if (Input.GetKeyDown(KeyCode.Space))
+{
+rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+}
+float moveX = Input.GetAxis(&quot;Horizontal&quot;);
+rb.linearVelocity = new Vector2(moveX * speed, rb.linearVelocity.y);
+if (moveX &gt; 0)
+{
+sr.color = rightColor;
+}
+else if (moveX &lt; 0)
+{
+sr.color = leftColor;
+}
+else
+{
+sr.color = middleColor;
+}}}

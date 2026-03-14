@@ -1,0 +1,22 @@
+using UnityEngine;
+
+public class e_num : MonoBehavior
+{
+	void Start()
+	{
+		int n = 10;
+		int result = 0;
+		int i = 0;
+		while (i<=10){
+			if (i%2 ==0)
+			{
+				result = i + result;
+			}
+			i++;
+		}
+		Debug.Log("ans: "+result);
+	}
+
+	void Update()
+	{}
+}

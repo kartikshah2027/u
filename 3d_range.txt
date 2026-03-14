@@ -1,0 +1,26 @@
+using UnityEngine;
+public class RangeChecker : MonoBehaviour
+{
+    [SerializeField] Transform target;
+    [SerializeField] float range = 5;
+    private bool targetWasInRange=false;
+    // Start is called once before the first execution of Update after the MonoBehaviour is
+created
+    void Start()
+    {
+       
+    }
+    // Update is called once per frame
+    void Update()
+    {
+       var distance = (target.position - transform.position).magnitude;
+       if(distance &lt;= range &amp;&amp; targetWasInRange ==false){
+        Debug.LogFormat(&quot;Target {0} entered range!&quot;, target.name);
+        targetWasInRange = true;
+       }
+       else if(distance &gt; range &amp;&amp; targetWasInRange == true){
+        Debug.LogFormat(&quot;Target {0} exited range!&quot;, target.name);
+        targetWasInRange = false;
+       }
+    }
+}

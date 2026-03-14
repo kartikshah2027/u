@@ -1,0 +1,27 @@
+using UnityEngine;
+
+public class switch : MonoBehavior
+{
+	void start()
+	{
+		string Grade = "0";
+		switch (Grade)
+		{
+			case "O":
+			Debug.Log("more then 80");
+			break;
+			case "A":
+			Debug.Log("70-79");
+			break;
+			case "B":
+			Debug.Log("60-69");
+			break;
+			default:
+			Debug.Log("failed");
+			break;
+		}
+	}
+
+void update()
+{}
+			

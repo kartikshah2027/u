@@ -1,0 +1,13 @@
+public void loadscene(string scenename){
+	SceneManager.LoadScene("area");
+}
+
+
+public void addloadscene(string scenename){
+	SceneManager.LoadScene("area", LoadSceneMode.Additive);
+}
+public void unloadscene(string scenename){
+	SceneManager.UnloadSceneAsync("area");
+}
+
+(all in void start)

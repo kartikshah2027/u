@@ -1,0 +1,21 @@
+using UnityEngine;
+public class anglechecker : MonoBehaviour
+{
+    [SerializeField] Transform target;
+    // Start is called once before the first execution of Update after the MonoBehaviour is
+created
+    void Start()
+    {
+       
+    }
+    // Update is called once per frame
+    void Update()
+    {
+        var directionToTarget=
+        (target.position - transform.position).normalized;
+        var dotProduct=Vector3.Dot(transform.forward,directionToTarget);
+        var angle= Mathf.Acos(dotProduct);
+        Debug.LogFormat(&quot;The angle between my forward direction and {0} is
+{1:F1}degree&quot;,target.name,angle * Mathf.Rad2Deg);
+    }
+}

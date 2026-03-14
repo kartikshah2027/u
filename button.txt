@@ -1,0 +1,8 @@
+using UnityEngine;
+
+public class bscript : monoBehavior
+{
+public void OnButtonClick()
+{
+Debug.log("button clicked");
+}}

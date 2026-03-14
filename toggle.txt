@@ -1,0 +1,11 @@
+using UnityEngine
+using UnityEngine.UI
+public class tscript : MonoBehavior
+{
+	public Toggle t1;
+	void Start(){
+		t1.onValueChanged.AddListener(ontog);
+	}
+	public void ontog(bool value){
+		Debug.Log("toggle clicked"+value);
+}}

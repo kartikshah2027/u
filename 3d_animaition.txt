@@ -1,0 +1,21 @@
+using UnityEngine; 
+public class Animation_Script : MonoBehaviour 
+{ 
+public Animation myanim; 
+bool iswalking=false; 
+bool isrunning=false; 
+// Start is called once before the first execution of Update after the MonoBehaviour is created
+ void Start() 
+    { 
+        myanim=GetComponent<Animator>(); 
+    } 
+ 
+    // Update is called once per frame 
+    void Update() 
+    { 
+        iswalking=Input.GetKey(KeyCode.W); 
+        myanim.SetBool("Walk",iswalking); 
+        isrunning=Input.GetKey(KeyCode.D); 
+        myanim.SetBool("Running",isrunning); 
+    } 
+}

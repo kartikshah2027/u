@@ -1,0 +1,18 @@
+using UnityEngine;
+public class prac2 : MonoBehaviour
+{
+public float scaleSpeed = 2f;
+public float minScale = 0.5f;
+public float maxScale = 3f;
+void Update()
+{
+float input = 0f;
+if (Input.GetKey(KeyCode.UpArrow)) input = 1f;
+if (Input.GetKey(KeyCode.DownArrow)) input = -1f;
+Vector2 scale = transform.localScale;
+scale.x += input * scaleSpeed * Time.deltaTime;
+scale.y += input * scaleSpeed * Time.deltaTime;
+scale.x = Mathf.Clamp(scale.x, minScale, maxScale);
+scale.y = Mathf.Clamp(scale.y, minScale, maxScale);
+transform.localScale = scale;
+}}
