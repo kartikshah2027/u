@@ -1,0 +1,18 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class dropdownscript : MonoBehaviour
+{
+    public Dropdown d1;
+
+    void Start()
+    {
+        d1.onValueChanged.AddListener(OnDropChange);
+    }
+
+    public void OnDropChange(int index)
+    {
+        Debug.Log("Selected Option Index: " + index);
+        Debug.Log("Selected Option: " + d1.options[index].text);
+    }
+}

@@ -1,0 +1,17 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class inputscript : MonoBehaviour
+{
+    public InputField input;
+
+    void Start()
+    {
+        input.onValueChanged.AddListener(OnInputChange);
+    }
+
+    public void OnInputChange(string text)
+    {
+        Debug.Log("Input Value: " + text);
+    }
+}
